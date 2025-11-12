@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Listen Closely</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: radial-gradient(circle at 20% 30%, #101629 0%, #060912 80%);
+      --accent: linear-gradient(90deg, #ff8c00, #ff004c, #1fa2ff);
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      overflow: hidden;
+    }
+    .container {
+      position: relative;
+      display: grid;
+      place-items: center;
+      height: 100vh;
+      width: 100%;
+      text-align: center;
+      overflow: hidden;
+    }
+    h1 {
+      font-size: 2.6rem;
+      background: var(--accent);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      animation: glowText 3s ease-in-out infinite alternate;
+    }
+    p {
+      color: rgba(255, 255, 255, 0.7);
+      margin-top: 12px;
+      font-size: 1.1rem;
+      letter-spacing: 0.2px;
+      animation: fadeIn 2s ease-in-out;
+    }
+    @keyframes glowText {
+      0% { text-shadow: 0 0 6px rgba(255, 255, 255, 0.2); }
+      100% { text-shadow: 0 0 20px rgba(255, 255, 255, 0.8); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .aurora {
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      background: conic-gradient(from 180deg at 50% 50%, rgba(255, 0, 100, 0.12), rgba(0, 150, 255, 0.18), rgba(255, 255, 255, 0.08), rgba(255, 0, 100, 0.12));
+      animation: rotate 20s linear infinite;
+      filter: blur(160px);
+      z-index: 0;
+    }
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      padding: 20px;
+    }
+    .subtle {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.5);
+      margin-top: 24px;
+      animation: fadeIn 4s ease-in-out;
+    }
+
+    .pulse {
+      position: absolute;
+      bottom: 10%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #fff;
+      animation: pulse 1.8s infinite;
+      opacity: 0.7;
+    }
+    @keyframes pulse {
+      0% { transform: translateX(-50%) scale(1); opacity: 0.8; }
+      50% { transform: translateX(-50%) scale(1.8); opacity: 0.2; }
+      100% { transform: translateX(-50%) scale(1); opacity: 0.8; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="aurora"></div>
+    <div class="content">
+      <h1>Listen to the person talking.</h1>
+      <p>Keep your phone aside — be fully present in the moment.</p>
+      <div class="subtle">Just listen to the person talking.</div>
+    </div>
+    <div class="pulse"></div>
+  </div>
+</body>
+</html>
